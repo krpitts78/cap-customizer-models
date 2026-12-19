@@ -15,7 +15,7 @@
   #toolbar { position:absolute; left:16px; top:14px; display:flex; gap:6px; flex-wrap:wrap; }
   #toolbar button { background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; font-size:12px; }
   #toolbar button.on { border-color:var(--accent); color:var(--accent); }
-  aside { width:404px; background:#fff; border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  aside { width:clamp(460px, 32vw, 560px); background:#fff; border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
   aside .top { padding:14px 18px 10px; border-bottom:1px solid var(--line); }
   #wizard { flex:1; display:flex; min-height:0; }
   #rail { width:76px; background:#f3f4f6; border-right:1px solid var(--line); display:flex; flex-direction:column; }
