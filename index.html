@@ -570,6 +570,10 @@ function buildZones() {
     helper.position.copy(hit.point); helper.lookAt(hit.point.clone().add(face));
     // keep the artwork upright: roll so local up stays close to world up
     const geo = new DecalGeometry(hit.object, hit.point, helper.rotation.clone(), new THREE.Vector3(z.w, z.hgt, 0.6));
+    // lift the artwork a hair off the fabric so it covers the seam stitching under it, as a real patch or embroidery does
+    { const P = geo.attributes.position, N = geo.attributes.normal;
+      for (let i = 0; i < P.count; i++) P.setXYZ(i, P.getX(i) + N.getX(i)*0.008, P.getY(i) + N.getY(i)*0.008, P.getZ(i) + N.getZ(i)*0.008);
+      P.needsUpdate = true; }
     const cv = document.createElement('canvas'); cv.width = z.cw; cv.height = z.ch;
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map:tex, transparent:true, roughness:0.85,
