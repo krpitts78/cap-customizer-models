@@ -340,7 +340,7 @@ controls.minDistance = 2.4; controls.maxDistance = 9; controls.target.set(0, 0.5
 const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 4); scene.add(key);
 scene.add(new THREE.HemisphereLight(0xffffff, 0xb0b6bf, 0.2));
 const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.5, 48), new THREE.MeshBasicMaterial({ color:0, transparent:true, opacity:0.09 }));
-shadow.rotation.x = -Math.PI/2; shadow.scale.set(1, 1.35, 1); shadow.position.set(0, -0.01, 0.3); scene.add(shadow);
+shadow.rotation.x = -Math.PI/2; shadow.scale.set(1, 1.35, 1); shadow.position.set(0, -0.01, 0.3); shadow.visible = false; scene.add(shadow);   // floor disc turned off
 
 const COLORWAYS = await fetch('cap258.json').then(r => r.json()).then(j => j.colorways);
 const matsByRole = {};        // role -> [materials]
@@ -463,12 +463,12 @@ function productShot() {
   shotTimer = setTimeout(() => {
     if (!window.__capLoaded) return;
     const hidden = Object.values(zoneMeshes).map(z => [z.mesh, z.mesh.visible]);
-    hidden.forEach(([m]) => m.visible = false); shadow.visible = false;   // plain cap: no artwork, areas or floor shadow
+    hidden.forEach(([m]) => m.visible = false);   // plain cap: no artwork or design areas
     const W = 480, H = 350, px = new Uint8Array(W*H*4);
     renderer.setRenderTarget(shotRT); renderer.setClearColor(0xffffff, 0); renderer.clear();
     renderer.render(scene, shotCam); renderer.readRenderTargetPixels(shotRT, 0, 0, W, H, px);
     renderer.setRenderTarget(null);
-    hidden.forEach(([m, v]) => m.visible = v); shadow.visible = true;
+    hidden.forEach(([m, v]) => m.visible = v);
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d'), im = g.createImageData(W, H);
     for (let y = 0; y < H; y++) im.data.set(px.subarray((H-1-y)*W*4, (H-y)*W*4), y*W*4);   // flip upright
