@@ -60,6 +60,8 @@
   .pcard.on::after { content:"✓"; position:absolute; top:6px; right:6px; width:18px; height:18px; border-radius:50%; background:var(--accent); color:#fff; font-size:11px; display:grid; place-items:center; }
   .pcard { position:relative; width:100%; border:1px solid var(--line); border-radius:12px; background:#fff; padding:12px; cursor:pointer; font:inherit; text-align:left; display:grid; grid-template-columns:96px 1fr; gap:12px; align-items:center; }
   .pcard.on { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  #pcardIcon { display:block; width:96px; height:70px; }
+  .pcard img { animation:pfade .25s ease-out; } @keyframes pfade { from { opacity:0; } }
   .pcard svg, .pcard img { width:96px; height:70px; } .pcard img { object-fit:contain; display:block; } .pcard b { display:block; font-size:13px; text-transform:uppercase; letter-spacing:.03em; }
   .pcard small { display:block; color:var(--muted); font-size:11px; margin-top:3px; line-height:1.35; }
   .specs { margin-top:12px; font-size:12px; } .specs div { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #f1f2f4; } .specs span { color:var(--muted); }
@@ -914,16 +916,7 @@ function applyColorway(i) {
 
 /* ---------- UI ---------- */
 const $ = (id) => document.getElementById(id);
-function capIcon(cw) {   // simple front-view cap in the colorway's crown / bill / rope / button colours
-  const sh = (h, f) => '#' + [1,3,5].map(k => parseInt(h.slice(k, k+2), 16)).map(v => Math.round(Math.min(255, v * f)).toString(16).padStart(2, '0')).join('');
-  return `<svg viewBox="0 0 120 84"><ellipse cx="60" cy="80" rx="46" ry="3.5" fill="#0000000f"/>
-    <path d="M14 56 C14 24 34 8 60 8 C86 8 106 24 106 56 Z" fill="${cw.crown}" stroke="${sh(cw.crown,.7)}" stroke-width="1"/>
-    <path d="M60 9 L60 55 M36 16 C30 28 28 42 29 56 M84 16 C90 28 92 42 91 56" stroke="${sh(cw.crown,.72)}" stroke-width="1" fill="none"/>
-    <path d="M10 57 C30 52 90 52 110 57 C112 66 104 74 60 76 C16 74 8 66 10 57 Z" fill="${cw.bill}" stroke="${sh(cw.bill,.65)}" stroke-width="1"/>
-    <path d="M16 55 C34 50 86 50 104 55" stroke="${cw.rope}" stroke-width="3.2" fill="none" stroke-dasharray="2.2 1.1"/>
-    <circle cx="60" cy="8.5" r="3.4" fill="${cw.button || cw.crown}" stroke="${sh(cw.button || cw.crown,.7)}" stroke-width=".8"/></svg>`;
-}
-$('cwCount').textContent = COLORWAYS.length; $('pcardIcon').innerHTML = capIcon(COLORWAYS[0]);
+$('cwCount').textContent = COLORWAYS.length;   // the card's cap picture is rendered from the 3D model once it loads
 $('model258').onclick = () => goStep('color');
 COLORWAYS.forEach((cw, i) => {
   const b = document.createElement('button'); b.className = 'cw';
