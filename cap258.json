@@ -1,0 +1,382 @@
+{
+ "colorways": [
+  {
+   "name": "Smoke Blue / White",
+   "crown": "#35557c",
+   "bill": "#35557c",
+   "button": "#35557c",
+   "rope": "#f1f1ef",
+   "stitch": "#2d4a6e",
+   "crease": "#223955",
+   "eyelet": "#243c5d",
+   "strap": "#35557c",
+   "stud": "#3d628e"
+  },
+  {
+   "name": "Black / White",
+   "crown": "#19191d",
+   "bill": "#19191d",
+   "button": "#19191d",
+   "rope": "#e7e7e7",
+   "stitch": "#141417",
+   "crease": "#0e0e11",
+   "eyelet": "#111113",
+   "strap": "#19191d",
+   "stud": "#1f1f22"
+  },
+  {
+   "name": "Charcoal / White",
+   "crown": "#3c3d3f",
+   "bill": "#3c3d3f",
+   "button": "#3c3d3f",
+   "rope": "#e7e7e7",
+   "stitch": "#323335",
+   "crease": "#272829",
+   "eyelet": "#2c2d2e",
+   "strap": "#3c3d3f",
+   "stud": "#464749"
+  },
+  {
+   "name": "DarkGreen / White",
+   "crown": "#1d4838",
+   "bill": "#1d4838",
+   "button": "#1d4838",
+   "rope": "#e7e7e7",
+   "stitch": "#173c2f",
+   "crease": "#113024",
+   "eyelet": "#133529",
+   "strap": "#1d4838",
+   "stud": "#225442"
+  },
+  {
+   "name": "Grey / White",
+   "crown": "#79797a",
+   "bill": "#79797a",
+   "button": "#79797a",
+   "rope": "#e7e7e7",
+   "stitch": "#656565",
+   "crease": "#535353",
+   "eyelet": "#616161",
+   "strap": "#797979",
+   "stud": "#737373"
+  },
+  {
+   "name": "KellyGreen / White",
+   "crown": "#0d7c4d",
+   "bill": "#0d7c4d",
+   "button": "#0d7c4d",
+   "rope": "#e7e7e7",
+   "stitch": "#096941",
+   "crease": "#065534",
+   "eyelet": "#075d39",
+   "strap": "#0d7c4d",
+   "stud": "#118e5a"
+  },
+  {
+   "name": "LightBlue / Navy",
+   "crown": "#a6cee5",
+   "bill": "#a6cee5",
+   "button": "#a6cee5",
+   "rope": "#19223f",
+   "stitch": "#96bbcf",
+   "crease": "#7390a0",
+   "eyelet": "#91b6c9",
+   "strap": "#a6cee5",
+   "stud": "#9ec5da"
+  },
+  {
+   "name": "LightGrey / Black",
+   "crown": "#868688",
+   "bill": "#868688",
+   "button": "#868688",
+   "rope": "#19191d",
+   "stitch": "#737373",
+   "crease": "#5c5c5d",
+   "eyelet": "#6f6f6f",
+   "strap": "#868686",
+   "stud": "#818181"
+  },
+  {
+   "name": "Loden / White",
+   "crown": "#52523e",
+   "bill": "#52523e",
+   "button": "#52523e",
+   "rope": "#e7e7e7",
+   "stitch": "#454533",
+   "crease": "#373728",
+   "eyelet": "#3d3d2d",
+   "strap": "#52523e",
+   "stud": "#5f5f48"
+  },
+  {
+   "name": "Navy / White",
+   "crown": "#19223f",
+   "bill": "#19223f",
+   "button": "#19223f",
+   "rope": "#e7e7e7",
+   "stitch": "#141b35",
+   "crease": "#0e1429",
+   "eyelet": "#11172e",
+   "strap": "#19223f",
+   "stud": "#1f2849"
+  },
+  {
+   "name": "Red / White",
+   "crown": "#b52b2b",
+   "bill": "#b52b2b",
+   "button": "#b52b2b",
+   "rope": "#e7e7e7",
+   "stitch": "#9a2323",
+   "crease": "#7e1b1b",
+   "eyelet": "#8a1e1e",
+   "strap": "#b52b2b",
+   "stud": "#cf3232"
+  },
+  {
+   "name": "SlateBlue / White",
+   "crown": "#7ca2b5",
+   "bill": "#7ca2b5",
+   "button": "#7ca2b5",
+   "rope": "#e7e7e7",
+   "stitch": "#6f92a3",
+   "crease": "#55707e",
+   "eyelet": "#6c8e9f",
+   "strap": "#7ca2b5",
+   "stud": "#769aac"
+  },
+  {
+   "name": "White / Black",
+   "crown": "#e7e7e7",
+   "bill": "#e7e7e7",
+   "button": "#e7e7e7",
+   "rope": "#19191d",
+   "stitch": "#d1d1d1",
+   "crease": "#a2a2a2",
+   "eyelet": "#cbcbcb",
+   "strap": "#e7e7e7",
+   "stud": "#dddddd"
+  },
+  {
+   "name": "White / Green",
+   "crown": "#e7e7e7",
+   "bill": "#e7e7e7",
+   "button": "#e7e7e7",
+   "rope": "#1d4838",
+   "stitch": "#d1d1d1",
+   "crease": "#a2a2a2",
+   "eyelet": "#cbcbcb",
+   "strap": "#e7e7e7",
+   "stud": "#dddddd"
+  },
+  {
+   "name": "White / Grey",
+   "crown": "#e7e7e7",
+   "bill": "#e7e7e7",
+   "button": "#e7e7e7",
+   "rope": "#959595",
+   "stitch": "#d1d1d1",
+   "crease": "#a2a2a2",
+   "eyelet": "#cbcbcb",
+   "strap": "#e7e7e7",
+   "stud": "#dddddd"
+  },
+  {
+   "name": "White / Navy",
+   "crown": "#e7e7e7",
+   "bill": "#e7e7e7",
+   "button": "#e7e7e7",
+   "rope": "#19223f",
+   "stitch": "#d1d1d1",
+   "crease": "#a2a2a2",
+   "eyelet": "#cbcbcb",
+   "strap": "#e7e7e7",
+   "stud": "#dddddd"
+  },
+  {
+   "name": "White / Navy Bill",
+   "crown": "#e7e7e7",
+   "bill": "#19223f",
+   "button": "#e7e7e7",
+   "rope": "#e7e7e7",
+   "stitch": "#d1d1d1",
+   "crease": "#a2a2a2",
+   "eyelet": "#cbcbcb",
+   "strap": "#e7e7e7",
+   "stud": "#dddddd"
+  },
+  {
+   "name": "White / Red",
+   "crown": "#e7e7e7",
+   "bill": "#e7e7e7",
+   "button": "#e7e7e7",
+   "rope": "#b52b2b",
+   "stitch": "#d1d1d1",
+   "crease": "#a2a2a2",
+   "eyelet": "#cbcbcb",
+   "strap": "#e7e7e7",
+   "stud": "#dddddd"
+  }
+ ],
+ "materials": {
+  "Cap258_Bill": [
+   "Cap258_BillFabric"
+  ],
+  "Cap258_Button": [
+   "Cap258_SmokeBlue"
+  ],
+  "Cap258_Crown": [
+   "Cap258_SmokeBlue",
+   "Cap258_Lining"
+  ],
+  "Cap258_EyeletHole_-140": [
+   "Cap258_Hole"
+  ],
+  "Cap258_EyeletHole_-36": [
+   "Cap258_Hole"
+  ],
+  "Cap258_EyeletHole_-92": [
+   "Cap258_Hole"
+  ],
+  "Cap258_EyeletHole_140": [
+   "Cap258_Hole"
+  ],
+  "Cap258_EyeletHole_36": [
+   "Cap258_Hole"
+  ],
+  "Cap258_EyeletHole_92": [
+   "Cap258_Hole"
+  ],
+  "Cap258_EyeletRing_-140": [
+   "Cap258_Eyelet"
+  ],
+  "Cap258_EyeletRing_-36": [
+   "Cap258_Eyelet"
+  ],
+  "Cap258_EyeletRing_-92": [
+   "Cap258_Eyelet"
+  ],
+  "Cap258_EyeletRing_140": [
+   "Cap258_Eyelet"
+  ],
+  "Cap258_EyeletRing_36": [
+   "Cap258_Eyelet"
+  ],
+  "Cap258_EyeletRing_92": [
+   "Cap258_Eyelet"
+  ],
+  "Cap258_Hole_0": [
+   "Cap258_Hole"
+  ],
+  "Cap258_Hole_1": [
+   "Cap258_Hole"
+  ],
+  "Cap258_HoleRing_0": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_HoleRing_1": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_HoleRing_2": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_HoleRing_3": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_HoleRing_4": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_HoleRing_5": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_HoleRing_6": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_Rope_A": [
+   "Cap258_RopeWhite"
+  ],
+  "Cap258_Rope_B": [
+   "Cap258_RopeWhite"
+  ],
+  "Cap258_Seam_Crease": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_Seam_Topstitch": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_0": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_0_Groove": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_Stitch_1": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_1_Groove": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_Stitch_2": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_2_Groove": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_Stitch_3": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_3_Groove": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_Stitch_4": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_4_Groove": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_Stitch_5": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_5_Groove": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_Stitch_6": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_6_Groove": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_Stitch_7": [
+   "Cap258_Stitch"
+  ],
+  "Cap258_Stitch_7_Groove": [
+   "Cap258_Crease_Cap258_"
+  ],
+  "Cap258_StrapHoles": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_StrapStuds": [
+   "Cap258_StrapPlastic"
+  ],
+  "Cap258_Stud_2": [
+   "Cap258_Stud"
+  ],
+  "Cap258_Stud_3": [
+   "Cap258_Stud"
+  ],
+  "Cap258_Stud_4": [
+   "Cap258_Stud"
+  ],
+  "Cap258_Stud_5": [
+   "Cap258_Stud"
+  ],
+  "Cap258_Stud_6": [
+   "Cap258_Stud"
+  ],
+  "Cap258_StudBare_0": [
+   "Cap258_Stud"
+  ],
+  "Cap258_StudBare_1": [
+   "Cap258_Stud"
+  ]
+ }
+}
