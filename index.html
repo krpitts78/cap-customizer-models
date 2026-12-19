@@ -135,7 +135,7 @@
 </head>
 <body>
 <div id="stage">
-  <div id="loading">Loading Richardson 258 model…</div>
+  <div id="loading">Loading cap model…</div>
   <div id="toolbar">
     <button id="tSpin">Auto-spin</button>
     <button id="tZones" class="on">Show design areas</button>
@@ -143,13 +143,13 @@
     <button data-view="back">Back</button><button data-view="right">Right</button>
     <button id="tShot">Save snapshot</button>
   </div>
-  <div id="ptitle"><b>258 <span style="color:var(--muted)">|</span> <i>UMPQUA ROPE CAP</i></b><small>Stock · <span id="ptColor"></span></small></div>
+  <div id="ptitle"><b><span id="ptCode">258</span> <span style="color:var(--muted)">|</span> <i id="ptName">UMPQUA ROPE CAP</i></b><small>Stock · <span id="ptColor"></span></small></div>
   <div id="hint">Drag to spin · scroll to zoom · pick a location in Decoration to see its area</div>
 </div>
 <aside>
   <header class="top">
-    <h1>Richardson 258</h1>
-    <div class="sub">Umpqua rope cap · 5-panel · snapback · mock-up</div>
+    <h1 id="hTitle">Richardson 258</h1>
+    <div class="sub" id="hSub">Umpqua rope cap · 5-panel · snapback · mock-up</div>
   </header>
   <div id="wizard">
     <nav id="rail">
@@ -163,9 +163,9 @@
       <div class="panel" data-step="product">
         <h2 class="ptitle">Product</h2>
         <h3>Choose model</h3>
-        <button class="pcard on" id="model258"><span id="pcardIcon"></span><span><b>258 · Umpqua Rope Cap</b><small>5-panel · structured · flat-ish bill · rope · snapback</small></span></button>
+        <div id="pcards" style="display:grid; gap:10px"></div>
         <div class="specs">
-          <div><span>Panels</span><b>5</b></div><div><span>Closure</span><b>Snapback</b></div>
+          <div><span>Panels</span><b id="spPanels">5</b></div><div><span>Closure</span><b>Snapback</b></div>
           <div><span>Front decoration area</span><b>6.0″ × 2.3″</b></div><div><span>Colorways</span><b id="cwCount"></b></div>
         </div>
       </div>
@@ -288,19 +288,31 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-/* ---------- parts of the 258 model, by Blender material name ---------- */
-const PARTS = [
-  ['crown',  'Crown panels', ['Cap258_SmokeBlue']],
-  ['bill',   'Bill',         ['Cap258_BillFabric']],
-  ['rope',   'Rope',         ['Cap258_RopeWhite']],
-  ['stitch', 'Stitching',    ['Cap258_Stitch']],
-  ['eyelet', 'Eyelets',      ['Cap258_Eyelet']],
-  ['strap',  'Snap strap',   ['Cap258_StrapPlastic']],
-];
+/* ---------- the caps on offer; each loads its own model, parts (by Blender material name) and colorways ---------- */
+const MODELS = {
+  '258': { code:'258', name:'Umpqua Rope Cap', sub:'Umpqua rope cap · 5-panel · snapback · mock-up', card:'5-panel · structured · flat-ish bill · rope · snapback',
+    panels:5, glb:'cap258.glb', json:'cap258.json', thumb:'thumb-258.png', prefix:'Cap258_', crownMat:'Cap258_SmokeBlue', main:'crown',
+    chips:['crown','rope','bill'],
+    parts:[ ['crown','Crown panels',['Cap258_SmokeBlue']], ['bill','Bill',['Cap258_BillFabric']], ['rope','Rope',['Cap258_RopeWhite']],
+            ['stitch','Stitching',['Cap258_Stitch']], ['eyelet','Eyelets',['Cap258_Eyelet']], ['strap','Snap strap',['Cap258_StrapPlastic']] ],
+    shade:{ crease:['Cap258_Crease_Cap258_'], stud:['Cap258_Stud'] }, fabric:['Cap258_SmokeBlue','Cap258_BillFabric','Cap258_Lining'], weave:'photo' },
+  '112': { code:'112', name:'Trucker Cap', sub:'Trucker · 6-panel · mesh back · snapback · mock-up', card:'6-panel · structured · mid pro · mesh back · snapback',
+    panels:6, glb:'cap112.glb', json:'cap112.json', thumb:'thumb-112.png', prefix:'Cap112_', crownMat:null, main:'Front', fp:false },
+  '112FP': { code:'112FP', name:'Five Panel Trucker', sub:'Trucker · 5-panel · mesh back · snapback · mock-up', card:'5-panel · structured · mid pro · mesh back · snapback',
+    panels:5, glb:'cap112fp.glb', json:'cap112fp.json', thumb:'thumb-112fp.png', prefix:'Cap112_', crownMat:null, main:'Front', fp:true },
+};
+for (const k of ['112','112FP']) Object.assign(MODELS[k], {
+  chips:['Front','Mesh','Bill'],
+  parts:['Front','Mesh','Bill','Undervisor','Button','Stitch','BillStitch','Eyelet','Strap','Binding','Sweatband','Lining'].map(z => [z, z, ['Zone_' + z]]),
+  shade:{}, fabric:['Zone_Front','Zone_Bill','Zone_Undervisor','Zone_Button','Zone_Lining'], weave:'twill',
+  mesh:{ mat:'Zone_Mesh', BL:[0.0, 0.07892, 1.45486], ZC:0.30, PU:0.0118, PV:0.0118 } });
+const MID = (() => { const q = new URLSearchParams(location.search).get('model'); return MODELS[q] ? q : '258'; })();
+const MODEL = MODELS[MID];
+const PARTS = MODEL.parts;
 // real-world scale: the front decoration area is 5" wide x 2.3" tall
 const IN_PER_UNIT = 5 / 1.0;
 const inch = (v) => (Math.round(v*10)/10).toFixed(1) + '″';
-const SHADE = { crease:['Cap258_Crease_Cap258_'], stud:['Cap258_Stud'] };  // follow other parts automatically
+const SHADE = MODEL.shade;  // follow other parts automatically
 
 const ZONES = {   // where each design area sits on the crown (model space after normalising: crown ~2 wide, bill toward +z)
   lfront:{ label:'Left front',   dir:[0.454,0,0.891], h:0.48, faceFront:true, w:0.46, hgt:0.46, cw:640, ch:640 },   // 2.3" x 2.3" max
@@ -344,11 +356,11 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0xb0b6bf, 0.2));
 const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.5, 48), new THREE.MeshBasicMaterial({ color:0, transparent:true, opacity:0.09 }));
 shadow.rotation.x = -Math.PI/2; shadow.scale.set(1, 1.35, 1); shadow.position.set(0, -0.01, 0.3); shadow.visible = false; scene.add(shadow);   // floor disc turned off
 
-const COLORWAYS = await fetch('cap258.json').then(r => r.json()).then(j => j.colorways);
+const COLORWAYS = await fetch(MODEL.json).then(r => r.json()).then(j => j.colorways);
 const matsByRole = {};        // role -> [materials]
 const zoneMeshes = {};
 const wceImg = new Image(); wceImg.src = window.WCE_LOGO; state.deco.front.img = wceImg;
-let crownMesh = null;
+let crownMesh = null; const crownMeshes = [];
 
 /* ---------- fabric: the 258's own performance fabric, sampled from the Richardson product photo (fabric-258.png) ---------- */
 // The photo is turned into a grey "weave" map (lighting removed, made to tile), then laid over every
@@ -381,14 +393,26 @@ const fabricTex = (() => {
   img.src = 'fabric-258.png';
   return tex;
 })();
-const FABRIC = { scale: { value: 6.0 }, bump: { value: 0.005 }, on: { value: 1 } };
-const FABRIC_MATS = ['Cap258_SmokeBlue', 'Cap258_BillFabric', 'Cap258_Lining'];
+const twillTex = (() => {   // cotton twill: fine diagonal ribs with a little heathered grain, made to tile
+  const N = 96, cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const c = cv.getContext('2d'), px = c.createImageData(N, N);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const rib = 0.5 + 0.5 * Math.sin(((x + y) / N) * Math.PI * 2 * 16);
+    const v = Math.max(0, Math.min(255, 128 + (rib - 0.5) * 150 + (rnd() - 0.5) * 40));
+    const i = (y * N + x) * 4; px.data[i] = px.data[i+1] = px.data[i+2] = v; px.data[i+3] = 255;
+  }
+  c.putImageData(px, 0, 0);
+  const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8; return tex;
+})();
+const FABRIC = { scale: { value: MODEL.weave === 'twill' ? 9.0 : 6.0 }, bump: { value: 0.005 }, on: { value: 1 } };
+const FABRIC_MATS = MODEL.fabric;
 function makeFabric(src) {
   const m = new THREE.MeshPhysicalMaterial({ color: src.color.clone(), roughness: 0.82, metalness: 0,
     sheen: 1, sheenRoughness: 0.45, sheenColor: new THREE.Color(0.18, 0.18, 0.2), side: THREE.DoubleSide });
   m.name = src.name;
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, { uFab: { value: fabricTex }, uFabScale: FABRIC.scale, uFabBump: FABRIC.bump, uFabOn: FABRIC.on });
+    Object.assign(sh.uniforms, { uFab: { value: MODEL.weave === 'twill' ? twillTex : fabricTex }, uFabScale: FABRIC.scale, uFabBump: FABRIC.bump, uFabOn: FABRIC.on });
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vObjPos; varying vec3 vObjNrm;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObjPos = position; vObjNrm = normal;');
@@ -416,7 +440,50 @@ if (uFabOn > 0.5) normal = fabPerturb(-vViewPosition, normal, vec2(dFdx(fabH), d
 }
 const fabricMap = new Map();
 
-new GLTFLoader().load('cap258.glb', (gltf) => {
+/* ---------- trucker mesh: the same hole pattern as the Blender model, drawn in the shader ----------
+   rounded-square holes in columns, every other column shifted half a hole, laid out by distance over the crown
+   from the button; the seam allowance along each mesh seam stays solid. Where the holes get too small to draw
+   on screen they blend into an even see-through weave instead of flickering. */
+function makeMesh(src) {
+  const P = MODEL.mesh;
+  const m = new THREE.MeshStandardMaterial({ color: src.color.clone(), roughness: 0.95, metalness: 0, side: THREE.DoubleSide,
+    transparent: true, depthWrite: true });
+  m.name = src.name;
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vMeshPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMeshPos = position;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vMeshPos;`)
+      .replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
+{
+  vec3 b = vec3(vMeshPos.x, -vMeshPos.z, vMeshPos.y);               // glTF (y up) back to Blender (z up)
+  float dx = b.x - ${P.BL[0].toFixed(5)}, dy = b.y - ${P.BL[1].toFixed(5)}, dz = b.z - ${P.ZC.toFixed(4)};
+  float rh = length(vec2(dx, dy)), dist = length(vec2(rh, dz));
+  float v = atan(rh, dz) * max(dist, 0.3);
+  float ang = atan(dx, -dy);
+  float u = ang * max(rh, 0.05);
+  float uu = u / ${P.PU.toFixed(5)};
+  float col = floor(uu);
+  float vv = v / ${P.PV.toFixed(5)} + mod(col, 2.0) * 0.5;
+  vec2 f = fract(vec2(uu, vv)) - 0.5;
+  float d = max(abs(f.x), abs(f.y)) * 0.6 + length(f) * 0.4;
+  float fw = max(fwidth(uu), fwidth(vv));
+  float a = smoothstep(0.35 - fw * 0.6, 0.35 + fw * 0.6, d);
+  a = mix(a, 0.42, smoothstep(0.35, 0.8, fw));                     // too fine to draw: even see-through
+  float k = ang / (PI / 3.0);
+  float lat = abs(k - floor(k + 0.5)) * (PI / 3.0) * rh;           // distance to the nearest seam
+  a = max(a, 1.0 - smoothstep(0.036, 0.042, lat));                 // folded seam allowance is solid
+  diffuseColor.a = a;
+  diffuseColor.rgb *= mix(0.82, 1.0, smoothstep(0.35, 0.5, d));      // a little shade down in the knit
+}`);
+  };
+  return m;
+}
+const meshMap = new Map();
+
+new GLTFLoader().load(MODEL.glb, (gltf) => {
   const model = gltf.scene;
   // collect materials by role
   model.traverse(o => {
@@ -425,6 +492,10 @@ new GLTFLoader().load('cap258.glb', (gltf) => {
       if (!fabricMap.has(o.material)) fabricMap.set(o.material, makeFabric(o.material));
       o.material = fabricMap.get(o.material);
     }
+    if (MODEL.mesh && !Array.isArray(o.material) && o.material.name === MODEL.mesh.mat) {   // see-through trucker mesh
+      if (!meshMap.has(o.material)) meshMap.set(o.material, makeMesh(o.material));
+      o.material = meshMap.get(o.material);
+    }
     const mats = Array.isArray(o.material) ? o.material : [o.material];
     for (const m of mats) {
       for (const [role, , names] of PARTS) if (names.includes(m.name)) (matsByRole[role] ||= new Set()).add(m);
@@ -432,18 +503,21 @@ new GLTFLoader().load('cap258.glb', (gltf) => {
       if (m.name === 'Cap258_SmokeBlue' && o.name.includes('Button')) { o.material = makeFabric(m); o.material.name = 'button'; (matsByRole.button ||= new Set()).add(o.material); }
       m.side = THREE.DoubleSide;
     }
-    if (o.name.startsWith('Cap258_Crown') && mats[0].name === 'Cap258_SmokeBlue') crownMesh = o;
+    if (MODEL.crownMat ? (o.name.startsWith('Cap258_Crown') && mats[0].name === MODEL.crownMat)
+                       : (o.name.startsWith(MODEL.prefix + 'Crown') && ['Zone_Front', 'Zone_Mesh'].includes(mats[0].name))) {
+      crownMeshes.push(o); if (!crownMesh || mats[0].name === 'Zone_Front' || mats[0].name === MODEL.crownMat) crownMesh = crownMesh || o;
+    }
   });
   // normalise: centre, scale crown to ~2 wide, sit on the floor, bill facing +z
   const box = new THREE.Box3().setFromObject(model);
-  const bill = model.getObjectByName('Cap258_Bill');
+  const bill = model.getObjectByName(MODEL.prefix + 'Bill');
   const bc = new THREE.Box3().setFromObject(bill).getCenter(new THREE.Vector3()), mc = box.getCenter(new THREE.Vector3());
   const yaw = Math.atan2(bc.x - mc.x, bc.z - mc.z);
   const pivot = new THREE.Group(); pivot.add(model);
   model.position.sub(mc); pivot.rotation.y = -yaw;
   const holder = new THREE.Group(); holder.add(pivot); scene.add(holder);
   holder.updateMatrixWorld(true);
-  const cb = new THREE.Box3().setFromObject(crownMesh), csz = cb.getSize(new THREE.Vector3());
+  const cb = new THREE.Box3(); crownMeshes.forEach(o => cb.expandByObject(o)); const csz = cb.getSize(new THREE.Vector3());
   const s = 2 / Math.max(csz.x, csz.z); holder.scale.setScalar(s);
   holder.updateMatrixWorld(true);
   const b2 = new THREE.Box3().setFromObject(holder); holder.position.y -= b2.min.y; holder.position.z -= (b2.min.z + b2.max.z)/2 - 0.25;
@@ -453,7 +527,7 @@ new GLTFLoader().load('cap258.glb', (gltf) => {
   applyColorway(0);
   document.getElementById('loading').remove();
   window.__ready = true;
-}, undefined, (e) => { document.getElementById('loading').textContent = 'Could not load cap258.glb: ' + e.message; });
+}, undefined, (e) => { document.getElementById('loading').textContent = 'Could not load ' + MODEL.glb + ': ' + e.message; });
 
 /* ---------- product card picture: a three-quarter render of the real 3D cap in the current colorway ---------- */
 const shotCam = new THREE.PerspectiveCamera(30, 480/350, 0.05, 100);
@@ -476,26 +550,26 @@ function productShot() {
     for (let y = 0; y < H; y++) im.data.set(px.subarray((H-1-y)*W*4, (H-y)*W*4), y*W*4);   // flip upright
     g.putImageData(im, 0, 0);
     const pi = document.getElementById('pcardIcon');
-    if (pi) pi.innerHTML = `<img alt="Richardson 258 three-quarter view" src="${cv.toDataURL('image/png')}">`;
+    if (pi) pi.innerHTML = `<img alt="Richardson ${MODEL.code} three-quarter view" src="${cv.toDataURL('image/png')}">`;
     poke();
   }, 60);
 }
 
 /* ---------- design areas: decals projected onto the real crown mesh ---------- */
 function buildZones() {
-  const cb = new THREE.Box3().setFromObject(crownMesh), c = cb.getCenter(new THREE.Vector3()), size = cb.getSize(new THREE.Vector3());
+  const cb = new THREE.Box3(); crownMeshes.forEach(o => cb.expandByObject(o)); const c = cb.getCenter(new THREE.Vector3()), size = cb.getSize(new THREE.Vector3());
   const ray = new THREE.Raycaster(), helper = new THREE.Object3D();
   for (const [k, z] of Object.entries(ZONES)) {
     const y = cb.min.y + z.h * size.y, d = new THREE.Vector3(...z.dir);
     ray.set(new THREE.Vector3(c.x + (z.off || 0), y, c.z).addScaledVector(d, 10), d.clone().negate());
-    const hit = ray.intersectObject(crownMesh, false)[0];
+    const hit = ray.intersectObjects(crownMeshes, false)[0];
     if (!hit) { console.warn('no hit for', k); continue; }
-    const n = hit.face.normal.clone().transformDirection(crownMesh.matrixWorld);
+    const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
     // front-panel areas face straight forward (no sideways tilt) so they line up with Front center in a straight-on view
     const face = z.faceFront ? new THREE.Vector3(0, n.y, Math.hypot(n.x, n.z)).normalize() : n;
     helper.position.copy(hit.point); helper.lookAt(hit.point.clone().add(face));
     // keep the artwork upright: roll so local up stays close to world up
-    const geo = new DecalGeometry(crownMesh, hit.point, helper.rotation.clone(), new THREE.Vector3(z.w, z.hgt, 0.6));
+    const geo = new DecalGeometry(hit.object, hit.point, helper.rotation.clone(), new THREE.Vector3(z.w, z.hgt, 0.6));
     const cv = document.createElement('canvas'); cv.width = z.cw; cv.height = z.ch;
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map:tex, transparent:true, roughness:0.85,
@@ -901,13 +975,12 @@ function setRole(role, hex) { (matsByRole[role] || []).forEach(m => m.color.set(
 function paint() {
   const c = state.colors;
   for (const [role] of PARTS) setRole(role, c[role]);
-  setRole('button', c.button || c.crown); setRole('crease', c.crease); setRole('stud', c.stud);
+  if (MID === '258') { setRole('button', c.button || c.crown); setRole('crease', c.crease); setRole('stud', c.stud); }
   redrawAll(); renderSummary();
 }
 function applyColorway(i) {
   const cw = COLORWAYS[i]; state.colorway = i;
-  state.colors = { crown:cw.crown, bill:cw.bill, button:cw.button, rope:cw.rope, stitch:cw.stitch, crease:cw.crease,
-                   eyelet:cw.eyelet, strap:cw.strap, stud:cw.stud };
+  state.colors = { ...cw, crown: cw[MODEL.main] };
   document.querySelectorAll('.cw').forEach((x, j) => x.classList.toggle('on', j === i));
   const pt = document.getElementById('ptColor'); if (pt) pt.textContent = cw.name;
   productShot();
@@ -917,10 +990,19 @@ function applyColorway(i) {
 /* ---------- UI ---------- */
 const $ = (id) => document.getElementById(id);
 $('cwCount').textContent = COLORWAYS.length;   // the card's cap picture is rendered from the 3D model once it loads
-$('model258').onclick = () => goStep('color');
+document.title = `Richardson ${MODEL.code} Customizer – Mock-up`;
+$('hTitle').textContent = 'Richardson ' + MODEL.code; $('hSub').textContent = MODEL.sub;
+$('ptCode').textContent = MODEL.code; $('ptName').textContent = MODEL.name.toUpperCase(); $('spPanels').textContent = MODEL.panels;
+for (const [k, M] of Object.entries(MODELS)) {     // one card per cap; picking another reloads the page with that cap
+  const b = document.createElement('button'); b.className = 'pcard' + (k === MID ? ' on' : '');
+  b.innerHTML = `<span ${k === MID ? 'id="pcardIcon"' : ''}><img alt="Richardson ${M.code}" src="${M.thumb}"></span><span><b>${M.code} · ${M.name}</b><small>${M.card}</small></span>`;
+  b.onclick = () => k === MID ? goStep('color') : (location.search = '?model=' + encodeURIComponent(k));
+  $('pcards').appendChild(b);
+}
 COLORWAYS.forEach((cw, i) => {
   const b = document.createElement('button'); b.className = 'cw';
-  b.innerHTML = `<div class="chips"><span style="background:${cw.crown}"></span><span class="rope" style="background:${cw.rope}"></span><span style="background:${cw.bill}"></span></div>${cw.name}`;
+  const [c1, c2, c3] = MODEL.chips.map(r => cw[r]);
+  b.innerHTML = `<div class="chips"><span style="background:${c1}"></span><span class="rope" style="background:${c2}"></span><span style="background:${c3}"></span></div>${cw.name}`;
   b.onclick = () => applyColorway(i); $('colorways').appendChild(b);
 });
 Object.entries(ZONES).forEach(([k, z]) => {
@@ -1090,13 +1172,13 @@ $('tZones').onclick = () => { state.showZones = !state.showZones; $('tZones').cl
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => goTo(b.dataset.view));
 $('tShot').onclick = () => {
   const was = state.showZones; state.showZones = false; redrawAll(); renderer.render(scene, camera);
-  const a = document.createElement('a'); a.download = 'richardson-258-mockup.png'; a.href = renderer.domElement.toDataURL('image/png'); a.click();
+  const a = document.createElement('a'); a.download = `richardson-${MODEL.code.toLowerCase()}-mockup.png`; a.href = renderer.domElement.toDataURL('image/png'); a.click();
   state.showZones = was; redrawAll();
 };
 const METHOD = { embroidery:'Embroidery', leather:'Debossed leather patch', woven:'Woven patch', embpatch:'Embroidered patch' };
 function renderSummary() {
   const cw = COLORWAYS[state.colorway].name;
-  let h = `<div><span>Style</span><b>Richardson 258</b></div><div><span>Colorway</span><b>${cw}</b></div>`;
+  let h = `<div><span>Style</span><b>Richardson ${MODEL.code}</b></div><div><span>Colorway</span><b>${cw}</b></div>`;
   for (const [k, z] of Object.entries(ZONES)) {
     const d = state.deco[k]; if (d.kind === 'none') continue;
     const what = d.kind === 'logo' ? (d.img === wceImg ? 'WCE logo' : (d.imgName || 'Logo')) : `“${d.text}”`;
