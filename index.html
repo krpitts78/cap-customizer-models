@@ -311,12 +311,12 @@ const ZONES = {   // where each design area sits on the crown (model space after
 const state = {
   colors:{}, colorway:0, zone:'front', showZones:true,
   deco: {
-    lfront:{ kind:'none', img:null, text:'', textColor:'#ffffff', method:'embroidery', size:100, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
-    rfront:{ kind:'none', img:null, text:'', textColor:'#ffffff', method:'embroidery', size:100, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
-    front:{ kind:'logo', img:null, text:'', textColor:'#ffffff', method:'embroidery', size:100, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
-    left: { kind:'none', img:null, text:'EST. 2026', textColor:'#ffffff', method:'embroidery', size:85, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
-    back: { kind:'none', img:null, text:'WHOLESALE CAPS', textColor:'#ffffff', method:'embroidery', size:85, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
-    right:{ kind:'none', img:null, text:'', textColor:'#ffffff', method:'embroidery', size:85, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
+    lfront:{ kind:'none', img:null, text:'', textColor:'#ffffff', method:'embroidery', size:50, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
+    rfront:{ kind:'none', img:null, text:'', textColor:'#ffffff', method:'embroidery', size:50, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
+    front:{ kind:'logo', img:null, text:'', textColor:'#ffffff', method:'embroidery', size:50, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
+    left: { kind:'none', img:null, text:'EST. 2026', textColor:'#ffffff', method:'embroidery', size:50, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
+    back: { kind:'none', img:null, text:'WHOLESALE CAPS', textColor:'#ffffff', method:'embroidery', size:50, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
+    right:{ kind:'none', img:null, text:'', textColor:'#ffffff', method:'embroidery', size:50, art:85, shape:'rounded', border:'merrowed', borderColor:null, patchColor:'#f7f7f4', leather:'tan', leatherType:'genuine', deboss:'black', puff:false },
   },
 };
 
@@ -987,7 +987,7 @@ function takeFront(k) {
   if (!FRONTS.includes(k) || state.deco[k].kind !== 'none') return;
   const from = FRONTS.find(f => f !== k && state.deco[f].kind !== 'none'); if (!from) return;
   const src = state.deco[from];
-  state.deco[k] = { ...src, size: 100 };          // same design, fitted to the new area
+  state.deco[k] = { ...src, size: 50 };   // same design, fitted to the new area
   state.deco[from] = { ...src, kind:'none' };
   drawZone(from);
 }
@@ -1001,7 +1001,7 @@ document.querySelectorAll('#kindSeg button').forEach(b => b.onclick = () => {
 $('text').oninput = (e) => { zd().text = e.target.value; changed(); };
 
 $('method').onchange = (e) => {
-  const d = zd(); d.method = e.target.value;
+  const d = zd(); d.method = e.target.value;   // logos and patches both start at 50% of the max size
   // embroidered patches usually start on a dark twill; woven on a light base
   const LIGHT = nearestThread('#f7f7f4').hex, DARK = nearestThread('#1b1c1f').hex;
   if (d.method === 'embpatch' && d.patchColor === LIGHT) d.patchColor = DARK;
